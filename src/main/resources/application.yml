@@ -1,0 +1,66 @@
+server:
+  port: 8888
+  tomcat:
+    acceptCount: 1000
+    accesslog:
+      buffered: true
+    maxConnections: 100
+    maxThreads: 500
+spring:
+  jackson:
+    dateFormat: yyyy-MM-dd HH:mm:ss # 对返回的时间格式化
+    timeZone: GMT+8 # 时区设置
+    defaultPropertyInclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 500MB
+  application:
+    name: dormitory-system
+  profiles:
+    active: local
+app:
+  app-id: ${appId:1}
+  white-list:
+    - /admin/rbac-user/login
+    - /
+    - /**/*.css
+    - /**/*.js
+    - /**/*.ico
+    - /api/auth/login
+    - /api/auth/register
+    - /api/auth/check-username
+logging:
+  level:
+    com.coding: debug
+    com.coding.mapper: info
+    com.coding.mybatis.log: warn
+    com.coding.utils.HttpKit: warn
+  charset:
+    console: UTF-8
+    file: UTF-8
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+mapper:
+  mappers:
+    - tk.mybatis.mapper.common.Mapper
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    use-generated-keys: true
+    use-column-label: true
+  mapper-locations: mapper/*.xml
+tulan:
+  s3:
+    url: https://oss.coding-space.cn
+    access-key: EgOSOYZc29ayZfmcPeC2
+    secret-key: Y1zgO2RINnciTMqdiiKhY2cBLm4B9KDqV82VYn1o
+    bucket: bsdemo
+    access-url: https://bsdemo.oss.coding-space.cn
+    enable: true
+    style: host
+  jwt:
+    enable: true
+  excel:
+    enable: true
