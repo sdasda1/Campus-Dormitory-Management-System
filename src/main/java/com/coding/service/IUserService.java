@@ -37,4 +37,14 @@ public interface IUserService{
     * 根据主键 id 查询
     */
     R<User> findById(long id);
+
+    /**
+     * 更新个人信息（用户自己修改，只能修改部分字段）
+     */
+    R<String> updateProfile(User user);
+
+    /**
+     * 修改密码
+     */
+    R<String> changePassword(Long userId, String oldPassword, String newPassword);
 }

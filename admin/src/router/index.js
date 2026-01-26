@@ -83,6 +83,22 @@ export const constantRoutes = [
       }
     ]
   },
+  // 个人信息中心（所有登录用户可访问，不在侧边栏显示）
+  {
+    path: '/profile',
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: '',
+        name: 'Profile',
+        component: () => import('@/views/profile/Profile.vue'),
+        meta: {
+          title: '个人信息中心'
+        }
+      }
+    ]
+  },
   // 404路由必须放在最后，确保动态路由优先匹配
   {
     path: '/:pathMatch(.*)*',

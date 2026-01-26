@@ -38,5 +38,17 @@ export const UserApi = {
    * 获取用户列表（用于下拉选择）
    * @param {Number} role - 角色筛选（可选）
    */
-  list: (role) => Axios.get('/admin/user/page', { params: { page: 1, size: 1000, role } })
+  list: (role) => Axios.get('/admin/user/page', { params: { page: 1, size: 1000, role } }),
+
+  /**
+   * 更新个人信息（用户自己修改）
+   * @param {Object} data - { userId, username, realName, phone, email, gender }
+   */
+  updateProfile: (data) => Axios.post('/admin/user/updateProfile', data),
+
+  /**
+   * 修改密码
+   * @param {Object} data - { userId, oldPassword, newPassword }
+   */
+  changePassword: (data) => Axios.post('/admin/user/changePassword', data)
 }

@@ -92,4 +92,27 @@ public class UserController {
     public R<User> findById(@ApiParam(name = "id", value = "主键id", required = true) @RequestParam long id){
         return userService.findById(id);
     }
+
+    /**
+     * 更新个人信息（用户自己修改）
+     */
+    @ApiOperation("更新个人信息")
+    @PostMapping("updateProfile")
+    public R<String> updateProfile(@RequestBody User user) {
+        if (user.getUserId() == null) {
+            return R.createByErrorMessage("用户ID不能为空");
+        }
+        return userService.updateProfile(user);
+    }
+
+    /**
+     * 修改密码
+     */
+    @ApiOperation("修改密码")
+    @PostMapping("changePassword")
+    public R<String> changePassword(@RequestParam Long userId,
+                                    @RequestParam String oldPassword,
+                                    @RequestParam String newPassword) {
+        return userService.changePassword(userId, oldPassword, newPassword);
+    }
 }

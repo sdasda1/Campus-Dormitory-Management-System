@@ -10,12 +10,13 @@
           class="user-avatar"
         />
         <div class="user-name">
-          {{ userInfo.nickname || userInfo.username }}
+          {{ userInfo.realName || userInfo.username }}
         </div>
       </div>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
+          <el-dropdown-item @click="goToProfile">个人中心</el-dropdown-item>
+          <el-dropdown-item divided @click="logout">退出登录</el-dropdown-item>
         </el-dropdown-menu>
       </template>
     </el-dropdown>
@@ -38,9 +39,10 @@ const logout = async () => {
   permissionStore.addRoutes = []
   router.push(`/login?redirect=${route.fullPath}`)
 }
+
 // 跳转个人中心
-const goToPersonalCenter = () => {
-  router.push('/personalCenter')
+const goToProfile = () => {
+  router.push('/profile')
 }
 </script>
 

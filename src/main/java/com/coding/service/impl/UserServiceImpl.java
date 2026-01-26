@@ -15,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import java.time.LocalDateTime;
 import java.util.List;
+import com.coding.utils.PasswordUtil;
 
 /**
  * <p>
@@ -95,6 +96,71 @@ public class UserServiceImpl implements IUserService {
             return R.createByErrorMessage("查找失败");
         }
         return R.createBySuccess(user);
+    }
+
+    @Override
+    public R<String> updateProfile(User user) {
+        if (user.getUserId() == null) {
+            return R.createByErrorMessage("用户ID不能为空");
+        }
+        User record = userMapper.selectByPrimaryKey(user.getUserId());
+        if (record == null) {
+            return R.createByErrorMessage("用户不存在");
+        }
+
+        // 只允许更新部分字段
+        User updateUser = new User();
+        updateUser.setUserId(user.getUserId());
+        updateUser.setUsername(user.getUsername());
+        updateUser.setRealName(user.getRealName());
+        updateUser.setPhone(user.getPhone());
+        updateUser.setEmail(user.getEmail());
+        updateUser.setGender(user.getGender());
+        updateUser.setUpdateTime(LocalDateTime.now());
+
+        int resultCount = userMapper.updateByPrimaryKeySelective(updateUser);
+        if (resultCount == 0) {
+            return R.createByErrorMessage("更新失败");
+        }
+        return R.createBySuccess();
+    }
+
+    @Override
+    public R<String> changePassword(Long userId, String oldPassword, String newPassword) {
+        if (userId == null) {
+            return R.createByErrorMessage("用户ID不能为空");
+        }
+        if (oldPassword == null || oldPassword.isEmpty()) {
+            return R.createByErrorMessage("原密码不能为空");
+        }
+        if (newPassword == null || newPassword.isEmpty()) {
+            return R.createByErrorMessage("新密码不能为空");
+        }
+        if (!PasswordUtil.isValid(newPassword)) {
+            return R.createByErrorMessage("新密码长度需为6-32位");
+        }
+
+        User user = userMapper.selectByPrimaryKey(userId);
+        if (user == null) {
+            return R.createByErrorMessage("用户不存在");
+        }
+
+        // 验证原密码
+        if (!PasswordUtil.matches(oldPassword, user.getPassword())) {
+            return R.createByErrorMessage("原密码错误");
+        }
+
+        // 更新密码
+        User updateUser = new User();
+        updateUser.setUserId(userId);
+        updateUser.setPassword(PasswordUtil.encode(newPassword));
+        updateUser.setUpdateTime(LocalDateTime.now());
+
+        int resultCount = userMapper.updateByPrimaryKeySelective(updateUser);
+        if (resultCount == 0) {
+            return R.createByErrorMessage("密码修改失败");
+        }
+        return R.createBySuccess();
     }
 
 }
