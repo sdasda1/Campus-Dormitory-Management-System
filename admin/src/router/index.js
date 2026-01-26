@@ -95,8 +95,139 @@ export const constantRoutes = [
  * 有权限要求的页面
  * 只有登录用户才可以访问这些页面
  * 所有业务页面都需要登录权限
+ * roles: [1, 2, 3] - 1:学生, 2:宿管员, 3:管理员
  */
-export const asyncRoutes = []
+export const asyncRoutes = [
+  // 宿舍楼管理
+  {
+    path: '/building',
+    component: Layout,
+    redirect: '/building/list',
+    meta: { title: '宿舍楼管理', icon: 'tree', roles: [1, 2, 3] },
+    children: [
+      {
+        path: 'list',
+        name: 'BuildingList',
+        component: () => import('@/views/building/BuildingList.vue'),
+        meta: { title: '宿舍楼列表', roles: [1, 2, 3] }
+      }
+    ]
+  },
+  // 房间管理
+  {
+    path: '/room',
+    component: Layout,
+    redirect: '/room/list',
+    meta: { title: '房间管理', icon: 'documentation', roles: [1, 2, 3] },
+    children: [
+      {
+        path: 'list',
+        name: 'RoomList',
+        component: () => import('@/views/room/RoomList.vue'),
+        meta: { title: '房间列表', roles: [1, 2, 3] }
+      }
+    ]
+  },
+  // 入住管理
+  {
+    path: '/checkin',
+    component: Layout,
+    redirect: '/checkin/list',
+    meta: { title: '入住管理', icon: 'peoples', roles: [1, 2, 3] },
+    children: [
+      {
+        path: 'list',
+        name: 'CheckInList',
+        component: () => import('@/views/checkin/CheckInList.vue'),
+        meta: { title: '入住记录', roles: [2, 3] }
+      },
+      {
+        path: 'my',
+        name: 'MyCheckIn',
+        component: () => import('@/views/checkin/MyCheckIn.vue'),
+        meta: { title: '我的入住', roles: [1] }
+      }
+    ]
+  },
+  // 报修管理
+  {
+    path: '/repair',
+    component: Layout,
+    redirect: '/repair/list',
+    meta: { title: '报修管理', icon: 'bug', roles: [1, 2, 3] },
+    children: [
+      {
+        path: 'list',
+        name: 'RepairList',
+        component: () => import('@/views/repair/RepairList.vue'),
+        meta: { title: '报修记录', roles: [2, 3] }
+      },
+      {
+        path: 'my',
+        name: 'MyRepair',
+        component: () => import('@/views/repair/MyRepair.vue'),
+        meta: { title: '我的报修', roles: [1] }
+      }
+    ]
+  },
+  // 宿舍评分
+  {
+    path: '/score',
+    component: Layout,
+    redirect: '/score/list',
+    meta: { title: '宿舍评分', icon: 'star', roles: [1, 2, 3] },
+    children: [
+      {
+        path: 'list',
+        name: 'ScoreList',
+        component: () => import('@/views/score/ScoreList.vue'),
+        meta: { title: '评分记录', roles: [2, 3] }
+      },
+      {
+        path: 'my',
+        name: 'MyScore',
+        component: () => import('@/views/score/MyScore.vue'),
+        meta: { title: '我的评分', roles: [1] }
+      }
+    ]
+  },
+  // 换宿申请
+  {
+    path: '/roomchange',
+    component: Layout,
+    redirect: '/roomchange/list',
+    meta: { title: '换宿申请', icon: 'guide', roles: [1, 2, 3] },
+    children: [
+      {
+        path: 'list',
+        name: 'RoomChangeList',
+        component: () => import('@/views/roomchange/RoomChangeList.vue'),
+        meta: { title: '申请列表', roles: [2, 3] }
+      },
+      {
+        path: 'my',
+        name: 'MyRoomChange',
+        component: () => import('@/views/roomchange/MyRoomChange.vue'),
+        meta: { title: '我的申请', roles: [1] }
+      }
+    ]
+  },
+  // 用户管理（管理员专属）
+  {
+    path: '/user',
+    component: Layout,
+    redirect: '/user/list',
+    meta: { title: '用户管理', icon: 'user', roles: [3] },
+    children: [
+      {
+        path: 'list',
+        name: 'UserList',
+        component: () => import('@/views/user/UserList.vue'),
+        meta: { title: '用户列表', roles: [3] }
+      }
+    ]
+  }
+]
 
 const router = createRouter({
   history: createWebHashHistory(),

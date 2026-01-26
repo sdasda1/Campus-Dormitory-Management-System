@@ -66,11 +66,19 @@ public class RoomServiceImpl implements IRoomService {
     public R<List<Room>> available(Long buildingId) {
         Room query = new Room();
         query.setDeleted(0);
-        query.setStatus(1); // 可入住状态
         if (buildingId != null) {
             query.setBuildingId(buildingId);
         }
         List<Room> list = roomMapper.select(query);
+        // 过滤出有剩余床位的房间（status=1 可入住 且 当前人数 < 床位数）
+        list = list.stream()
+            .filter(room -> room.getStatus() != null && room.getStatus() == 1)
+            .filter(room -> {
+                int currentCount = room.getCurrentCount() != null ? room.getCurrentCount() : 0;
+                int bedCount = room.getBedCount() != null ? room.getBedCount() : 0;
+                return currentCount < bedCount;
+            })
+            .collect(java.util.stream.Collectors.toList());
         return R.createBySuccess(list);
     }
 
