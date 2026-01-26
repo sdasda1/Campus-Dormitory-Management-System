@@ -50,5 +50,5 @@ export const UserApi = {
    * 修改密码
    * @param {Object} data - { userId, oldPassword, newPassword }
    */
-  changePassword: (data) => Axios.post('/admin/user/changePassword', data)
+  changePassword: (data) => Axios.post('/admin/user/changePassword', null, { params: data })
 }
