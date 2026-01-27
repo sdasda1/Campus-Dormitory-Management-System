@@ -41,9 +41,10 @@ public class UserController {
     @GetMapping("page")
     public PageResult<User> page(
             @RequestParam(required = false) Integer role,
+            @RequestParam(required = false) String roleIn,
             @RequestParam(required = false) Integer status,
             @Validated RequestPage param) {
-        return userService.page(role, status, param);
+        return userService.page(role, roleIn, status, param);
     }
 
     /**

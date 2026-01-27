@@ -20,7 +20,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="房间" prop="roomId">
-        <el-select v-model="form.roomId" placeholder="请选择房间" style="width: 100%">
+        <el-select v-model="form.roomId" placeholder="请选择房间" style="width: 100%" @change="handleRoomChange">
           <el-option
             v-for="item in availableRooms"
             :key="item.roomId"
@@ -30,7 +30,14 @@
         </el-select>
       </el-form-item>
       <el-form-item label="床位号" prop="bedNumber">
-        <el-input-number v-model="form.bedNumber" :min="1" :max="10" style="width: 100%" />
+        <el-select v-model="form.bedNumber" placeholder="请选择床位" style="width: 100%" :disabled="availableBeds.length === 0">
+          <el-option
+            v-for="bed in availableBeds"
+            :key="bed"
+            :label="`${bed}号床`"
+            :value="bed"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="入住日期" prop="checkInDate">
         <el-date-picker
@@ -94,13 +101,15 @@ const emit = defineEmits(['update:visible', 'success'])
 const formRef = ref(null)
 const submitting = ref(false)
 const availableRooms = ref([])
+const availableBeds = ref([])
+const currentRoom = ref(null)
 
 // 表单数据
 const form = ref({
   userId: null,
   buildingId: null,
   roomId: null,
-  bedNumber: 1,
+  bedNumber: null,
   checkInDate: '',
   expectedCheckoutDate: '',
   academicYear: '',
@@ -136,7 +145,10 @@ const rules = {
 // 宿舍楼变更时加载可入住房间
 const handleBuildingChange = async (buildingId) => {
   form.value.roomId = null
+  form.value.bedNumber = null
   availableRooms.value = []
+  availableBeds.value = []
+  currentRoom.value = null
   
   if (buildingId) {
     try {
@@ -148,6 +160,36 @@ const handleBuildingChange = async (buildingId) => {
   }
 }
 
+// 房间变更时加载可用床位
+const handleRoomChange = async (roomId) => {
+  form.value.bedNumber = null
+  availableBeds.value = []
+  currentRoom.value = null
+  
+  if (roomId) {
+    try {
+      // 获取房间信息
+      const room = availableRooms.value.find(r => r.roomId === roomId)
+      currentRoom.value = room
+      
+      // 获取已占用床位
+      const res = await CheckInApi.occupiedBeds(roomId)
+      const occupiedBeds = res.data || []
+      
+      // 计算可用床位（总床位数 - 已占用床位）
+      const totalBeds = room ? room.bedCount : 0
+      availableBeds.value = []
+      for (let i = 1; i <= totalBeds; i++) {
+        if (!occupiedBeds.includes(i)) {
+          availableBeds.value.push(i)
+        }
+      }
+    } catch (error) {
+      console.error('加载可用床位失败:', error)
+    }
+  }
+}
+
 // 监听弹窗打开，重置表单
 watch(() => props.visible, (val) => {
   if (val) {
@@ -155,7 +197,7 @@ watch(() => props.visible, (val) => {
       userId: null,
       buildingId: null,
       roomId: null,
-      bedNumber: 1,
+      bedNumber: null,
       checkInDate: '',
       expectedCheckoutDate: '',
       academicYear: '',
@@ -163,6 +205,8 @@ watch(() => props.visible, (val) => {
       remark: ''
     }
     availableRooms.value = []
+    availableBeds.value = []
+    currentRoom.value = null
   }
 })
 

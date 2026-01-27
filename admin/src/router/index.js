@@ -232,14 +232,20 @@ export const asyncRoutes = [
   {
     path: '/user',
     component: Layout,
-    redirect: '/user/list',
+    redirect: '/user/student',
     meta: { title: '用户管理', icon: 'user', roles: [3] },
     children: [
       {
-        path: 'list',
-        name: 'UserList',
-        component: () => import('@/views/user/UserList.vue'),
-        meta: { title: '用户列表', roles: [3] }
+        path: 'student',
+        name: 'StudentList',
+        component: () => import('@/views/user/StudentList.vue'),
+        meta: { title: '学生信息', roles: [3] }
+      },
+      {
+        path: 'manager',
+        name: 'ManagerList',
+        component: () => import('@/views/user/ManagerList.vue'),
+        meta: { title: '管理者信息', roles: [3] }
       }
     ]
   }

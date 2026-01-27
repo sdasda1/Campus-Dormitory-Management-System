@@ -75,4 +75,10 @@ public class CheckInController {
     public R<String> delete(@ApiParam(name = "id", value = "主键id", required = true) @RequestParam long id) {
         return checkInService.delete(id);
     }
+
+    @ApiOperation("获取房间已占用床位")
+    @GetMapping("occupiedBeds")
+    public R<java.util.List<Integer>> getOccupiedBeds(@RequestParam Long roomId) {
+        return checkInService.getOccupiedBeds(roomId);
+    }
 }

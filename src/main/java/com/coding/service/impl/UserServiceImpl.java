@@ -15,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 import com.coding.utils.PasswordUtil;
 
 /**
@@ -33,19 +35,30 @@ public class UserServiceImpl implements IUserService {
     private final UserMapper userMapper;
 
     @Override
-    public PageResult<User> page(Integer role, Integer status, @Validated RequestPage param) {
+    public PageResult<User> page(Integer role, String roleIn, Integer status, @Validated RequestPage param) {
         PageHelper.startPage(param.getPage(),param.getSize(),DomainUtil.getKeyName(User.class) + " desc");
 
-        User query = new User();
-        if (role != null) {
-            query.setRole(role);
+        List<User> list;
+        
+        // 如果有roleIn参数，使用自定义查询
+        if (roleIn != null && !roleIn.isEmpty()) {
+            List<Integer> roles = Arrays.stream(roleIn.split(","))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
+            list = userMapper.selectByRoleIn(roles, status);
+        } else {
+            User query = new User();
+            if (role != null) {
+                query.setRole(role);
+            }
+            if (status != null) {
+                query.setStatus(status);
+            }
+            query.setDeleted(0);
+            list = userMapper.select(query);
         }
-        if (status != null) {
-            query.setStatus(status);
-        }
-        query.setDeleted(0);
-
-        List<User> list = userMapper.select(query);
+        
         PageInfo<User> pageInfo = new PageInfo<>(list);
         return PageResult.success(pageInfo.getTotal(), pageInfo.getList());
     }

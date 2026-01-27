@@ -44,4 +44,9 @@ public interface ICheckInService {
      * 删除入住记录
      */
     R<String> delete(long id);
+
+    /**
+     * 获取房间已占用床位
+     */
+    R<java.util.List<Integer>> getOccupiedBeds(Long roomId);
 }

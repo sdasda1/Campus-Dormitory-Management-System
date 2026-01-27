@@ -38,5 +38,11 @@ export const CheckInApi = {
    * 删除入住记录
    * @param {Number} id - 记录ID
    */
-  delete: (id) => Axios.get('/admin/checkin/delete', { params: { id } })
+  delete: (id) => Axios.get('/admin/checkin/delete', { params: { id } }),
+
+  /**
+   * 获取房间已占用床位
+   * @param {Number} roomId - 房间ID
+   */
+  occupiedBeds: (roomId) => Axios.get('/admin/checkin/occupiedBeds', { params: { roomId } })
 }

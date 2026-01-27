@@ -82,6 +82,17 @@ public class CheckInServiceImpl implements ICheckInService {
             return R.createByErrorMessage("房间已满，无法入住");
         }
 
+        // 检查床位是否已被占用
+        CheckIn bedQuery = new CheckIn();
+        bedQuery.setRoomId(checkIn.getRoomId());
+        bedQuery.setBedNumber(checkIn.getBedNumber());
+        bedQuery.setStatus(1); // 在住状态
+        bedQuery.setDeleted(0);
+        List<CheckIn> bedList = checkInMapper.select(bedQuery);
+        if (!bedList.isEmpty()) {
+            return R.createByErrorMessage("该床位已被占用，请选择其他床位");
+        }
+
         // 创建入住记录
         checkIn.setCreateTime(LocalDateTime.now());
         checkIn.setDeleted(0);
@@ -165,5 +176,19 @@ public class CheckInServiceImpl implements ICheckInService {
         checkIn.setUpdateTime(LocalDateTime.now());
         checkInMapper.updateByPrimaryKeySelective(checkIn);
         return R.createBySuccess();
+    }
+
+    @Override
+    public R<List<Integer>> getOccupiedBeds(Long roomId) {
+        CheckIn query = new CheckIn();
+        query.setRoomId(roomId);
+        query.setStatus(1); // 在住状态
+        query.setDeleted(0);
+        List<CheckIn> list = checkInMapper.select(query);
+        List<Integer> occupiedBeds = list.stream()
+                .map(CheckIn::getBedNumber)
+                .filter(bed -> bed != null)
+                .collect(java.util.stream.Collectors.toList());
+        return R.createBySuccess(occupiedBeds);
     }
 }

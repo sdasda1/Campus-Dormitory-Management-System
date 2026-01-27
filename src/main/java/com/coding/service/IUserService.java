@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
 */
 public interface IUserService{
 
-    PageResult<User> page(Integer role, Integer status, @Validated RequestPage param);
+    PageResult<User> page(Integer role, String roleIn, Integer status, @Validated RequestPage param);
 
     /**
     * 新增
