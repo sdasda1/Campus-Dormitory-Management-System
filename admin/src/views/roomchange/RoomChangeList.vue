@@ -50,7 +50,7 @@
             {{ row.createTime || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="150" fixed="right">
+        <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" link @click="handleDetail(row)">详情</el-button>
             <el-button
@@ -68,6 +68,14 @@
               @click="handleReview(row, 2)"
             >
               拒绝
+            </el-button>
+            <el-button
+              v-if="userStore.userInfo?.role === 3"
+              type="danger"
+              link
+              @click="handleDelete(row)"
+            >
+              删除
             </el-button>
           </template>
         </el-table-column>
@@ -217,6 +225,22 @@ const handleReset = () => {
 const handleDetail = (row) => {
   currentDetail.value = { ...row }
   detailVisible.value = true
+}
+
+// 删除换宿申请
+const handleDelete = async (row) => {
+  try {
+    await ElMessageBox.confirm('确定要删除该换宿申请吗？', '提示', {
+      type: 'warning'
+    })
+    await RoomChangeApi.delete(row.changeId)
+    ElMessage.success('删除成功')
+    loadData()
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('删除失败:', error)
+    }
+  }
 }
 
 // 审核

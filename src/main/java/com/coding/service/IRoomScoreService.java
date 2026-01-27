@@ -45,4 +45,9 @@ public interface IRoomScoreService {
      * 获取评分排行榜
      */
     R<List<RoomScore>> ranking(Long buildingId, Integer limit);
+
+    /**
+     * 删除评分记录
+     */
+    R<String> delete(long id);
 }

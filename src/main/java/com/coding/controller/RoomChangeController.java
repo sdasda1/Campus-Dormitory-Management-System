@@ -65,4 +65,10 @@ public class RoomChangeController {
     public R<List<RoomChange>> getMyApplications(@RequestParam Long userId) {
         return roomChangeService.getMyApplications(userId);
     }
+
+    @ApiOperation("删除换宿申请")
+    @GetMapping("delete")
+    public R<String> delete(@RequestParam long id) {
+        return roomChangeService.delete(id);
+    }
 }

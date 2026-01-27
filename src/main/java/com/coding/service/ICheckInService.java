@@ -39,4 +39,9 @@ public interface ICheckInService {
      * 获取当前学生的入住信息
      */
     R<CheckIn> getMyCheckIn(Long userId);
+
+    /**
+     * 删除入住记录
+     */
+    R<String> delete(long id);
 }

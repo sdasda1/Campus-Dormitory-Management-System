@@ -147,4 +147,16 @@ public class RoomChangeServiceImpl implements IRoomChangeService {
         List<RoomChange> list = roomChangeMapper.select(query);
         return R.createBySuccess(list);
     }
+
+    @Override
+    public R<String> delete(long id) {
+        RoomChange roomChange = roomChangeMapper.selectByPrimaryKey(id);
+        if (roomChange == null) {
+            return R.createByErrorMessage("记录不存在");
+        }
+        roomChange.setDeleted(1);
+        roomChange.setUpdateTime(LocalDateTime.now());
+        roomChangeMapper.updateByPrimaryKeySelective(roomChange);
+        return R.createBySuccess();
+    }
 }

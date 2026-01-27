@@ -68,10 +68,18 @@
           </template>
         </el-table-column>
         <el-table-column prop="comment" label="评语" min-width="150" show-overflow-tooltip />
-        <el-table-column label="操作" width="120" fixed="right">
+        <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" link @click="handleDetail(row)">详情</el-button>
             <el-button type="warning" link @click="handleEdit(row)">编辑</el-button>
+            <el-button
+              v-if="userStore.userInfo?.role === 3"
+              type="danger"
+              link
+              @click="handleDelete(row)"
+            >
+              删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -120,11 +128,15 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { useUserStore } from '@/store/user'
 import { RoomScoreApi } from '@/api/RoomScoreApi'
 import { BuildingApi } from '@/api/BuildingApi'
 import { RoomApi } from '@/api/RoomApi'
 import Pagination from '@/components/Pagination/index.vue'
 import ScoreForm from './ScoreForm.vue'
+
+const userStore = useUserStore()
 
 // 搜索表单
 const searchForm = ref({
@@ -232,6 +244,22 @@ const handleEdit = (row) => {
 const handleDetail = (row) => {
   currentDetail.value = { ...row }
   detailVisible.value = true
+}
+
+// 删除评分记录
+const handleDelete = async (row) => {
+  try {
+    await ElMessageBox.confirm('确定要删除该评分记录吗？', '提示', {
+      type: 'warning'
+    })
+    await RoomScoreApi.delete(row.scoreId)
+    ElMessage.success('删除成功')
+    loadData()
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('删除失败:', error)
+    }
+  }
 }
 
 // 分页

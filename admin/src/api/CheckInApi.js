@@ -32,5 +32,11 @@ export const CheckInApi = {
    * 获取当前学生的入住信息
    * @param {Number} userId - 用户ID
    */
-  my: (userId) => Axios.get('/admin/checkin/my', { params: { userId } })
+  my: (userId) => Axios.get('/admin/checkin/my', { params: { userId } }),
+
+  /**
+   * 删除入住记录
+   * @param {Number} id - 记录ID
+   */
+  delete: (id) => Axios.get('/admin/checkin/delete', { params: { id } })
 }

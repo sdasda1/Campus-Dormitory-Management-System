@@ -41,5 +41,11 @@ export const RoomScoreApi = {
    */
   ranking: (buildingId, limit = 10) => Axios.get('/admin/score/ranking', { 
     params: { buildingId, limit } 
-  })
+  }),
+
+  /**
+   * 删除评分记录
+   * @param {Number} id - 记录ID
+   */
+  delete: (id) => Axios.get('/admin/score/delete', { params: { id } })
 }

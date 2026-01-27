@@ -154,4 +154,16 @@ public class CheckInServiceImpl implements ICheckInService {
         }
         return R.createBySuccess(list.get(0));
     }
+
+    @Override
+    public R<String> delete(long id) {
+        CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        if (checkIn == null) {
+            return R.createByErrorMessage("记录不存在");
+        }
+        checkIn.setDeleted(1);
+        checkIn.setUpdateTime(LocalDateTime.now());
+        checkInMapper.updateByPrimaryKeySelective(checkIn);
+        return R.createBySuccess();
+    }
 }

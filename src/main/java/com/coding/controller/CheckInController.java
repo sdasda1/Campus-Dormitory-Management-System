@@ -69,4 +69,10 @@ public class CheckInController {
     public R<CheckIn> getMyCheckIn(@RequestParam Long userId) {
         return checkInService.getMyCheckIn(userId);
     }
+
+    @ApiOperation("删除入住记录")
+    @GetMapping("delete")
+    public R<String> delete(@ApiParam(name = "id", value = "主键id", required = true) @RequestParam long id) {
+        return checkInService.delete(id);
+    }
 }

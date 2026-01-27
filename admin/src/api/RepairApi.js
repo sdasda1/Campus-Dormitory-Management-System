@@ -66,5 +66,11 @@ export const RepairApi = {
    */
   rate: (repairId, rating, ratingComment) => Axios.post('/admin/repair/rate', null, { 
     params: { repairId, rating, ratingComment } 
-  })
+  }),
+
+  /**
+   * 删除报修记录
+   * @param {Number} id - 记录ID
+   */
+  delete: (id) => Axios.get('/admin/repair/delete', { params: { id } })
 }

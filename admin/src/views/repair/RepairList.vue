@@ -83,7 +83,7 @@
             {{ row.createTime || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="200" fixed="right">
+        <el-table-column label="操作" width="250" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" link @click="handleDetail(row)">详情</el-button>
             <el-button
@@ -101,6 +101,14 @@
               @click="handleComplete(row)"
             >
               完成
+            </el-button>
+            <el-button
+              v-if="userStore.userInfo?.role === 3"
+              type="danger"
+              link
+              @click="handleDelete(row)"
+            >
+              删除
             </el-button>
           </template>
         </el-table-column>
@@ -303,6 +311,22 @@ const submitComplete = async () => {
     loadData()
   } catch (error) {
     console.error('完成报修失败:', error)
+  }
+}
+
+// 删除报修记录
+const handleDelete = async (row) => {
+  try {
+    await ElMessageBox.confirm('确定要删除该报修记录吗？', '提示', {
+      type: 'warning'
+    })
+    await RepairApi.delete(row.repairId)
+    ElMessage.success('删除成功')
+    loadData()
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('删除失败:', error)
+    }
   }
 }
 

@@ -162,4 +162,16 @@ public class RoomScoreServiceImpl implements IRoomScoreService {
         }
         roomScore.setGrade(grade);
     }
+
+    @Override
+    public R<String> delete(long id) {
+        RoomScore roomScore = roomScoreMapper.selectByPrimaryKey(id);
+        if (roomScore == null) {
+            return R.createByErrorMessage("记录不存在");
+        }
+        roomScore.setDeleted(1);
+        roomScore.setUpdateTime(LocalDateTime.now());
+        roomScoreMapper.updateByPrimaryKeySelective(roomScore);
+        return R.createBySuccess();
+    }
 }

@@ -31,5 +31,11 @@ export const RoomChangeApi = {
    * 获取我的换宿申请
    * @param {Number} userId - 用户ID
    */
-  my: (userId) => Axios.get('/admin/roomchange/my', { params: { userId } })
+  my: (userId) => Axios.get('/admin/roomchange/my', { params: { userId } }),
+
+  /**
+   * 删除换宿申请
+   * @param {Number} id - 记录ID
+   */
+  delete: (id) => Axios.get('/admin/roomchange/delete', { params: { id } })
 }

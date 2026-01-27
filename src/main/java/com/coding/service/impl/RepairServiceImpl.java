@@ -165,4 +165,16 @@ public class RepairServiceImpl implements IRepairService {
         repairMapper.updateByPrimaryKeySelective(repair);
         return R.createBySuccess();
     }
+
+    @Override
+    public R<String> delete(long id) {
+        Repair repair = repairMapper.selectByPrimaryKey(id);
+        if (repair == null) {
+            return R.createByErrorMessage("记录不存在");
+        }
+        repair.setDeleted(1);
+        repair.setUpdateTime(LocalDateTime.now());
+        repairMapper.updateByPrimaryKeySelective(repair);
+        return R.createBySuccess();
+    }
 }

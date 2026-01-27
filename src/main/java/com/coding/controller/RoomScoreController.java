@@ -78,4 +78,10 @@ public class RoomScoreController {
             @RequestParam(required = false, defaultValue = "10") Integer limit) {
         return roomScoreService.ranking(buildingId, limit);
     }
+
+    @ApiOperation("删除评分记录")
+    @GetMapping("delete")
+    public R<String> delete(@ApiParam(name = "id", value = "主键id", required = true) @RequestParam long id) {
+        return roomScoreService.delete(id);
+    }
 }

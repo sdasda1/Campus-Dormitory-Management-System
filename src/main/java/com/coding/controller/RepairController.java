@@ -98,4 +98,10 @@ public class RepairController {
             @RequestParam(required = false) String ratingComment) {
         return repairService.rate(repairId, rating, ratingComment);
     }
+
+    @ApiOperation("删除报修记录")
+    @GetMapping("delete")
+    public R<String> delete(@ApiParam(name = "id", value = "主键id", required = true) @RequestParam long id) {
+        return repairService.delete(id);
+    }
 }

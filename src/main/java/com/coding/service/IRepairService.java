@@ -60,4 +60,9 @@ public interface IRepairService {
      * 评价报修服务
      */
     R<String> rate(Long repairId, Integer rating, String ratingComment);
+
+    /**
+     * 删除报修记录
+     */
+    R<String> delete(long id);
 }

@@ -79,7 +79,7 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="120" v-if="userStore.userInfo?.role >= 2">
+        <el-table-column label="操作" width="180" v-if="userStore.userInfo?.role >= 2">
           <template #default="{ row }">
             <el-button
               v-if="row.status === 1"
@@ -90,6 +90,14 @@
               退宿
             </el-button>
             <el-button type="primary" link @click="handleDetail(row)">详情</el-button>
+            <el-button
+              v-if="userStore.userInfo?.role === 3"
+              type="danger"
+              link
+              @click="handleDelete(row)"
+            >
+              删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -255,6 +263,22 @@ const handleCheckout = async (row) => {
   } catch (error) {
     if (error !== 'cancel') {
       console.error('退宿失败:', error)
+    }
+  }
+}
+
+// 删除入住记录
+const handleDelete = async (row) => {
+  try {
+    await ElMessageBox.confirm('确定要删除该入住记录吗？', '提示', {
+      type: 'warning'
+    })
+    await CheckInApi.delete(row.checkInId)
+    ElMessage.success('删除成功')
+    loadData()
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('删除失败:', error)
     }
   }
 }

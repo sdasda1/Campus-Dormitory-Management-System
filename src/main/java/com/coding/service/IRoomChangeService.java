@@ -35,4 +35,9 @@ public interface IRoomChangeService {
      * 获取我的换宿申请
      */
     R<List<RoomChange>> getMyApplications(Long userId);
+
+    /**
+     * 删除换宿申请
+     */
+    R<String> delete(long id);
 }
