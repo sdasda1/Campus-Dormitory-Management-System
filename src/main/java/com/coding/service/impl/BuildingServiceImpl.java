@@ -31,7 +31,7 @@ public class BuildingServiceImpl implements IBuildingService {
     private final BuildingMapper buildingMapper;
 
     @Override
-    public PageResult<Building> page(Integer status, Integer genderType, RequestPage param) {
+    public PageResult<Building> page(Integer status, Integer genderType, Long managerId, RequestPage param) {
         PageHelper.startPage(param.getPage(), param.getSize(), DomainUtil.getKeyName(Building.class) + " desc");
 
         Building query = new Building();
@@ -41,6 +41,9 @@ public class BuildingServiceImpl implements IBuildingService {
         if (genderType != null) {
             query.setGenderType(genderType);
         }
+        if (managerId != null) {
+            query.setManagerId(managerId);
+        }
         query.setDeleted(0);
 
         List<Building> list = buildingMapper.select(query);
@@ -49,10 +52,13 @@ public class BuildingServiceImpl implements IBuildingService {
     }
 
     @Override
-    public R<List<Building>> list() {
+    public R<List<Building>> list(Long managerId) {
         Building query = new Building();
         query.setDeleted(0);
         query.setStatus(1);
+        if (managerId != null) {
+            query.setManagerId(managerId);
+        }
         List<Building> list = buildingMapper.select(query);
         return R.createBySuccess(list);
     }

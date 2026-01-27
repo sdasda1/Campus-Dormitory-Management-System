@@ -12,8 +12,9 @@ export const BuildingApi = {
 
   /**
    * 获取全部宿舍楼列表（用于下拉选择）
+   * @param {Number} managerId - 宿管员ID（可选，传入则只返回该宿管员管辖的宿舍楼）
    */
-  list: () => Axios.get('/admin/building/list'),
+  list: (managerId) => Axios.get('/admin/building/list', { params: { managerId } }),
 
   /**
    * 新增宿舍楼

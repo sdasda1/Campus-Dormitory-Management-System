@@ -25,6 +25,16 @@
           <el-option label="混合" :value="3" />
         </el-select>
       </el-form-item>
+      <el-form-item label="宿管员" prop="managerId">
+        <el-select v-model="form.managerId" placeholder="请选择宿管员" clearable style="width: 100%">
+          <el-option
+            v-for="item in managerList"
+            :key="item.userId"
+            :label="item.realName || item.username"
+            :value="item.userId"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="宿舍楼地址" prop="address">
         <el-input v-model="form.address" placeholder="请输入宿舍楼地址" />
       </el-form-item>
@@ -46,9 +56,10 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { BuildingApi } from '@/api/BuildingApi'
+import { UserApi } from '@/api/UserApi'
 
 const props = defineProps({
   visible: {
@@ -65,6 +76,7 @@ const emit = defineEmits(['update:visible', 'success'])
 
 const formRef = ref(null)
 const submitting = ref(false)
+const managerList = ref([])
 
 // 表单数据
 const form = ref({
@@ -73,6 +85,7 @@ const form = ref({
   totalFloors: 1,
   totalRooms: 0,
   genderType: 1,
+  managerId: null,
   address: '',
   status: 1,
   description: ''
@@ -97,6 +110,16 @@ const rules = {
   ]
 }
 
+// 加载宿管员列表
+const loadManagerList = async () => {
+  try {
+    const res = await UserApi.list(2) // role=2 为宿管员
+    managerList.value = res.data || []
+  } catch (error) {
+    console.error('加载宿管员列表失败:', error)
+  }
+}
+
 // 监听formData变化，初始化表单
 watch(() => props.formData, (val) => {
   if (val) {
@@ -108,6 +131,7 @@ watch(() => props.formData, (val) => {
       totalFloors: 1,
       totalRooms: 0,
       genderType: 1,
+      managerId: null,
       address: '',
       status: 1,
       description: ''
@@ -144,4 +168,8 @@ const handleSubmit = async () => {
     submitting.value = false
   }
 }
+
+onMounted(() => {
+  loadManagerList()
+})
 </script>

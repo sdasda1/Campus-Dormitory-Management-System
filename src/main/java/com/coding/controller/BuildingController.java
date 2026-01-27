@@ -43,14 +43,15 @@ public class BuildingController {
     public PageResult<Building> page(
             @RequestParam(required = false) Integer status,
             @RequestParam(required = false) Integer genderType,
+            @RequestParam(required = false) Long managerId,
             @Validated RequestPage param) {
-        return buildingService.page(status, genderType, param);
+        return buildingService.page(status, genderType, managerId, param);
     }
 
     @ApiOperation("获取全部列表")
     @GetMapping("list")
-    public R<List<Building>> list() {
-        return buildingService.list();
+    public R<List<Building>> list(@RequestParam(required = false) Long managerId) {
+        return buildingService.list(managerId);
     }
 
     @ApiOperation("新增")

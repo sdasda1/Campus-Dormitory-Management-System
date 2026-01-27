@@ -19,12 +19,12 @@ public interface IBuildingService {
     /**
      * 分页查询
      */
-    PageResult<Building> page(Integer status, Integer genderType, RequestPage param);
+    PageResult<Building> page(Integer status, Integer genderType, Long managerId, RequestPage param);
 
     /**
      * 获取全部列表（用于下拉选择）
      */
-    R<List<Building>> list();
+    R<List<Building>> list(Long managerId);
 
     /**
      * 新增

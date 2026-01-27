@@ -114,33 +114,33 @@ export const constantRoutes = [
  * roles: [1, 2, 3] - 1:学生, 2:宿管员, 3:管理员
  */
 export const asyncRoutes = [
-  // 宿舍楼管理
+  // 宿舍楼管理（宿管员和管理员可访问）
   {
     path: '/building',
     component: Layout,
     redirect: '/building/list',
-    meta: { title: '宿舍楼管理', icon: 'tree', roles: [1, 2, 3] },
+    meta: { title: '宿舍楼管理', icon: 'tree', roles: [2, 3] },
     children: [
       {
         path: 'list',
         name: 'BuildingList',
         component: () => import('@/views/building/BuildingList.vue'),
-        meta: { title: '宿舍楼列表', roles: [1, 2, 3] }
+        meta: { title: '宿舍楼列表', roles: [2, 3] }
       }
     ]
   },
-  // 房间管理
+  // 房间管理（宿管员和管理员可访问）
   {
     path: '/room',
     component: Layout,
     redirect: '/room/list',
-    meta: { title: '房间管理', icon: 'documentation', roles: [1, 2, 3] },
+    meta: { title: '房间管理', icon: 'documentation', roles: [2, 3] },
     children: [
       {
         path: 'list',
         name: 'RoomList',
         component: () => import('@/views/room/RoomList.vue'),
-        meta: { title: '房间列表', roles: [1, 2, 3] }
+        meta: { title: '房间列表', roles: [2, 3] }
       }
     ]
   },

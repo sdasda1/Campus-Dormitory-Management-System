@@ -108,7 +108,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useUserStore } from '@/store/user'
 import { RoomApi } from '@/api/RoomApi'
@@ -117,6 +117,7 @@ import Pagination from '@/components/Pagination/index.vue'
 import RoomForm from './RoomForm.vue'
 
 const userStore = useUserStore()
+const userInfo = computed(() => userStore.userInfo)
 
 // 搜索表单
 const searchForm = ref({
@@ -142,8 +143,17 @@ const currentRow = ref(null)
 // 加载宿舍楼列表
 const loadBuildingList = async () => {
   try {
-    const res = await BuildingApi.list()
+    // 宿管员只能获取自己管辖的宿舍楼
+    const params = {}
+    if (userInfo.value?.role === 2) {
+      params.managerId = userInfo.value.userId
+    }
+    const res = await BuildingApi.list(params.managerId)
     buildingList.value = res.data || []
+    // 宿管员默认选中第一个管辖的宿舍楼
+    if (userInfo.value?.role === 2 && buildingList.value.length > 0) {
+      searchForm.value.buildingId = buildingList.value[0].buildingId
+    }
   } catch (error) {
     console.error('加载宿舍楼列表失败:', error)
   }
@@ -157,6 +167,12 @@ const loadData = async () => {
       page: currentPage.value,
       size: pageSize.value,
       ...searchForm.value
+    }
+    // 宿管员必须指定宿舍楼
+    if (userInfo.value?.role === 2 && !params.buildingId) {
+      tableData.value = []
+      total.value = 0
+      return
     }
     const res = await RoomApi.page(params)
     tableData.value = res.data || []
@@ -247,8 +263,8 @@ const getStatusTagType = (status) => {
   return map[status] || 'info'
 }
 
-onMounted(() => {
-  loadBuildingList()
+onMounted(async () => {
+  await loadBuildingList()
   loadData()
 })
 </script>

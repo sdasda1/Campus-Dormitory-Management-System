@@ -83,7 +83,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useUserStore } from '@/store/user'
 import { BuildingApi } from '@/api/BuildingApi'
@@ -91,6 +91,7 @@ import Pagination from '@/components/Pagination/index.vue'
 import BuildingForm from './BuildingForm.vue'
 
 const userStore = useUserStore()
+const userInfo = computed(() => userStore.userInfo)
 
 // 搜索表单
 const searchForm = ref({
@@ -117,6 +118,10 @@ const loadData = async () => {
       page: currentPage.value,
       size: pageSize.value,
       ...searchForm.value
+    }
+    // 宿管员只能查看自己管辖的宿舍楼
+    if (userInfo.value?.role === 2) {
+      params.managerId = userInfo.value.userId
     }
     const res = await BuildingApi.page(params)
     tableData.value = res.data || []
